@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import { SwotData } from '../types';
 import { brainstormSwot } from '../services/geminiService';
@@ -23,9 +24,9 @@ const SwotAnalysis: React.FC<Props> = ({ data, setData, context }) => {
         opportunities: [...new Set([...prev.opportunities, ...suggestions.opportunities])],
         threats: [...new Set([...prev.threats, ...suggestions.threats])],
       }));
-    } catch (e) {
+    } catch (e: any) {
       console.error(e);
-      alert("AI Brainstorm failed.");
+      alert(`AI Brainstorm failed. Error: ${e.message || e}`);
     } finally {
       setLoading(false);
     }

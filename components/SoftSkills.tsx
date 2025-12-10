@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import { SoftSkill } from '../types';
 import { suggestSoftSkills } from '../services/geminiService';
@@ -48,9 +49,9 @@ const SoftSkills: React.FC<Props> = ({ skills, setSkills, careerGoal }) => {
         const uniqueNew = newSkills.filter(s => !existingNames.has(s.name.toLowerCase()));
         return [...prev, ...uniqueNew];
       });
-    } catch (e) {
+    } catch (e: any) {
       console.error(e);
-      alert("Failed to fetch suggestions.");
+      alert(`Failed to fetch suggestions. Error: ${e.message || e}`);
     } finally {
       setLoading(false);
     }

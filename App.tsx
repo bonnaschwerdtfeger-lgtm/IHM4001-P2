@@ -63,9 +63,9 @@ const App: React.FC = () => {
         }
         
         setCurrentStep(prev => prev + 1);
-      } catch (error) {
+      } catch (error: any) {
         console.error("Analysis failed", error);
-        alert("Failed to analyze profile. Please ensure API Key is set and try again.");
+        alert(`Failed to analyze profile. Error: ${error.message || error}`);
       } finally {
         setIsGenerating(false);
       }
